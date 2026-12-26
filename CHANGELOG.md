@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-whatsapp/compare/v1.4.0...v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* isolate linked devices behind an approved background program ([#27](https://github.com/tader/switchboard-plugin-whatsapp/issues/27))
+
+### Features
+
+* isolate linked devices behind an approved background program ([#27](https://github.com/tader/switchboard-plugin-whatsapp/issues/27)) ([7c532e0](https://github.com/tader/switchboard-plugin-whatsapp/commit/7c532e0cc9b00327545af95db80a7093b2804c0e))
+
 ## [1.4.0](https://github.com/tader/switchboard-plugin-whatsapp/compare/v1.3.2...v1.4.0) (2026-11-26)
 
 
