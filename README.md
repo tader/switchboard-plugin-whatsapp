@@ -4,13 +4,23 @@ WhatsApp direct and group chats for [Switchboard](https://github.com/tader/switc
 
 ## Install and link
 
-Install `tader/switchboard-plugin-whatsapp`, folder `plugins/whatsapp`. Stable installation requires a published release; before the first release, build the helper locally and configure its absolute path in **Plugins → WhatsApp → Settings → WhatsApp helper executable**.
+Install `tader/switchboard-plugin-whatsapp` from folder `plugins/whatsapp` on the instance that owns the session. Use Switchboard with isolated background device programs. Read the [setup guide](plugins/whatsapp/docs/setup.md).
 
-Add a **WhatsApp** connection and choose read-only or read/write access. QR linking is the default: on your phone, open **WhatsApp → Linked devices → Link a device** and scan the QR displayed by Switchboard. The QR refreshes automatically as WhatsApp rotates it; no phone number is required.
+### Approve the local program
 
-Alternatively, choose **Link WhatsApp with a phone code**, enter your own phone number in international format, then select **Link with phone number instead** on your phone and enter the displayed code. Existing connections retain this method. Pairing expires after approximately 150 seconds; subsequent starts reuse the saved session. QR linking requires a Switchboard version supporting changing QR displays; older cores retain phone-code linking.
+**This external program runs with the full permissions of the server account.** It can access files and credentials, communicate over the network and store private session data. The isolated plugin worker only describes the service. Switchboard starts an approved program for each owner as needed.
 
-The plugin manages its own helper process. Releases provide checksum-verified binaries for macOS and Linux on ARM64 and AMD64. Node 24 or newer is required; there are no runtime npm dependencies. See the [setup and recovery guide](plugins/whatsapp/docs/setup.md).
+1. Review the matching release checkout, program scripts and runtime independently. Use a protected location outside the installed plugin folder. Support requires Node 24 and macOS or glibc Linux on x64 or ARM64.
+2. Run `node scripts/prepare-device.mjs NEW_DIRECTORY LOCAL_USER_ID read SHA256` from the checkout. Supply the verified digest of the platform executable for this release. The script downloads the matching release and checks the bytes. Alternatively append a fifth argument with the path to a local standalone executable and supply that file's digest. Use `write` instead of `read` only if you intend to allow sending and other changes.
+3. Independently review the resulting files and digest. Add the printed entry to the `bridges` array of `isolated-private/plugin-resources.json` in the data directory. Restrict changes to administrators. For Docker, prepare the program for the container's platform and make it available at its canonical path inside the container.
+4. Approve the matching plugin actions in Switchboard. Connect with read access first. To enable writes, approve them in the host policy and plugin review and explicitly select read and write on the connection.
+5. For upgrades use a fresh program directory, verify the new digest and replace the old approval. Keep the existing session data, cache and receipts. Stop before replacing files in use. Removing approval interrupts the program. Independent processes can survive and previously issued writes may still complete.
+
+### Existing linked devices
+
+Back up the data directory and secret key while stopped. Keep the connection, profile and write receipts. Follow Switchboard’s offline migration procedure for each independent connection. The `device` section pins the new plugin package `digest`, the local program `sha256`, the original `access` level and `method: linked-device-qr` with `mode: qr` or `method: linked-device` with `mode: phone`. Reopen with the same account and verify a read before sending anything. Keep the old connection if any migration check fails.
+
+For the isolated integration test set `SWITCHBOARD_ROOT` to an installed current core checkout and run `node scripts/isolated.mjs`. The pinned legacy integration scripts exercise the previous adapter using disposable fixtures.
 
 ## Operations
 
@@ -32,18 +42,9 @@ Phone history sync and incoming events populate a local cache. It is **not a com
 
 Writes require an idempotency key. Accepted writes replay their receipt; conflicting content and uncertain outcomes do not resend. Reading, replying, reacting and voting never automatically send read receipts. [API examples and recovery](plugins/whatsapp/docs/operations.md).
 
-## Activity response previews
+## Activity previews
 
-With preview storage enabled on Switchboard 0.17.0 or later, audited
-`GET /capabilities` calls without a query can retain only the top-level
-`historyCoverage` string (up to 32 bytes). The rule applies to phone-code
-(`linked-device`) and QR (`linked-device-qr`) connections and matches the
-loopback origin allocated by that plugin instance. Pairing, chats, messages and
-bridge output have no response preview.
-
-To verify the installed-plugin fixture with preview storage, build the bridge
-and run `VERIFY_ACTIVITY_PREVIEWS=1 SWITCHBOARD_ROOT=/path/to/core npm run integration`
-against a Switchboard 0.17.0 checkout with dependencies installed.
+The isolated service does not register activity output previews. Protect audit data and any session backups.
 
 ## Local and remote use
 

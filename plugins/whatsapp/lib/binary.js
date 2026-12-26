@@ -24,7 +24,7 @@ export async function bounded(response, max) {
 }
 export async function ensureBinary(
   ctx,
-  { fetcher = fetch, platform = process.platform, arch = process.arch } = {},
+  { fetcher = fetch, platform = process.platform, arch = process.arch, expectedSha256 } = {},
 ) {
   if (ctx.settings.bridgePath) {
     if (!path.isAbsolute(ctx.settings.bridgePath))
@@ -76,7 +76,7 @@ export async function ensureBinary(
   if (!/^[a-f0-9]{64}$/.test(expected ?? ""))
     throw fail("helper_checksum_missing", 503);
   const bytes = await get(base + "/" + name, 128 * 1024 * 1024);
-  if (sha(bytes) !== expected) throw fail("helper_checksum_mismatch", 503);
+  if (sha(bytes) !== expected || (expectedSha256 && expectedSha256 !== expected)) throw fail("helper_checksum_mismatch", 503);
   const temp = file + "." + randomUUID();
   try {
     await fs.writeFile(temp, bytes, { flag: "wx", mode: 0o700 });
