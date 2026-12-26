@@ -1,7 +1,7 @@
 {
   "id": "whatsapp",
   "name": "WhatsApp",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "WhatsApp linked-device chats, message history, sending, quoted replies, reactions and poll votes.",
   "icon": "icon.svg",
   "main": "isolated.js",
