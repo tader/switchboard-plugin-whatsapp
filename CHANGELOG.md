@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/tader/switchboard-plugin-whatsapp/compare/v2.0.0...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#29](https://github.com/tader/switchboard-plugin-whatsapp/issues/29))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#29](https://github.com/tader/switchboard-plugin-whatsapp/issues/29)) ([7e00f4a](https://github.com/tader/switchboard-plugin-whatsapp/commit/7e00f4accb425b605cd05e752cc1cf94595de93e))
+
 ## [2.0.0](https://github.com/tader/switchboard-plugin-whatsapp/compare/v1.4.0...v2.0.0) (2026-12-26)
 
 

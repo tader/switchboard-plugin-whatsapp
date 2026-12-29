@@ -26,7 +26,7 @@ import (
 	_ "modernc.org/sqlite"
 )
 
-var version = "2.0.0" // x-release-please-version
+var version = "3.0.0" // x-release-please-version
 
 type fault struct {
 	Code       string `json:"code"`
