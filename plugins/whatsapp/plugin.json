@@ -4,49 +4,11 @@
   "version": "2.0.0",
   "description": "WhatsApp linked-device chats, message history, sending, quoted replies, reactions and poll votes.",
   "icon": "icon.svg",
-  "main": "isolated.js",
-  "apiReference": "openapi.json",
-  "permissions": {
-    "version": 1,
-    "required": [
-      {
-        "type": "program",
-        "name": "device",
-        "repository": "tader/switchboard-plugin-whatsapp",
-        "background": true,
-        "bridge": {
-          "pairing": [
-            "qr",
-            "phone"
-          ]
-        },
-        "actions": [
-          "read"
-        ]
-      }
-    ],
-    "optional": [
-      {
-        "feature": "write",
-        "reason": "Send, reply, react and vote through the linked account.",
-        "grants": [
-          {
-            "type": "program",
-            "name": "device",
-            "repository": "tader/switchboard-plugin-whatsapp",
-            "background": true,
-            "bridge": {
-              "pairing": [
-                "qr",
-                "phone"
-              ]
-            },
-            "actions": [
-              "write"
-            ]
-          }
-        ]
-      }
-    ]
-  }
+  "settings": [
+    {
+      "key": "bridgePath",
+      "label": "WhatsApp helper executable (optional)",
+      "description": "Use a locally built helper. Otherwise the matching release binary is downloaded and verified automatically."
+    }
+  ]
 }
